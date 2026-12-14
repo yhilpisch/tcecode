@@ -1,0 +1,6 @@
+asset,owner,function,algorithm,parameters,implementation,protection_years,migration_years,exposure,depends_on,update_path,security_floor,completion_evidence
+edge,platform,key establishment,ECDHE,X25519,TLS gateway fixture v1,10,1,public ephemeral keys,firmware,configure supported hybrid profile,approved hybrid required,negotiated group and identity verified
+signer,custody,transaction authorization,ECDSA,secp256k1,synthetic HSM fixture v1,0,3,disclosed public key,firmware,network rules and HSM vendor support,no unsupported consensus change,network acceptance plus restored signer test
+firmware,infrastructure,boot authentication,RSA,3072-bit,boot trust fixture v1,8,4,public verification key,none,vendor update or device replacement,approved signed boot chain,boot and recovery image validation
+backup,recovery,data-key wrapping,RSA-OAEP,3072-bit,archive fixture v1,10,2,archived ciphertext and wrappers,firmware,rewrap and assess already copied archives,approved wrapping profile,restore drill plus historical exposure assessment
+bridge,protocol,committee authorization,BLS,BLS12-381,bridge fixture v1,0,3,public committee keys,signer,protocol governance and supported verification,no silent classical fallback,committee rotation and verification evidence

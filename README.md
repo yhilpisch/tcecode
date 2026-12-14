@@ -13,6 +13,12 @@ Each directory mirrors the structure of the books so you can jump from a chapter
 
 ---
 
+## AI, Quantum Risk, and Cryptographic Migration
+
+Start with the [transition labs](code/transition/README.md): evidence and resource estimates, real PQ functions and local TLS evidence, and a custody migration tabletop. The [assessor guide](code/transition/ASSESSOR.md) supplies critical pass gates. Research cutoff: 14 December 2026; refresh advisories before delivery.
+
+Python helpers use the standard library and OpenSSL, tested with Python 3.12.12 / OpenSSL 3.6.3. The practical lab requires OpenSSL 3.5+ with the specified algorithms; the TLS fixture uses loopback only. These exercises distinguish key establishment from authentication and estimates from demonstrated attacks. The functions/TLS lab is a two-hour program extension unless explicitly substituted for an implementation exercise.
+
 ## Repository Layout
 
 The folder structure mirrors the narrative arc of the books. Use it as your map: when a chapter references a notebook or script, you can find it instantly here.
