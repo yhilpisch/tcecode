@@ -10,7 +10,7 @@ The Crypto Engineer | AI-Powered by GPT 5.1.
 
 import json
 import subprocess
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 
 def cli(*args: str) -> Dict[str, Any]:
@@ -28,7 +28,7 @@ def main() -> None:
     if isinstance(addr, dict):
         raise SystemExit(f"Unexpected address structure: {addr!r}")
     print("mining to:", addr)
-    result: List[str] = cli("generatetoaddress", "1", addr).get("raw") or []
+    result = cli("generatetoaddress", "1", addr)
     print("new blocks:", result)
 
 

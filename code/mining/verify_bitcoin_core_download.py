@@ -33,7 +33,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help=(
             "Path to the downloaded archive "
-            "(e.g. bitcoin-<version>-x86_64-apple-darwin.dmg).",
+            "(e.g. bitcoin-<version>-x86_64-apple-darwin.dmg)."
         ),
     )
     parser.add_argument(

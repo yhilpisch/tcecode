@@ -6,7 +6,7 @@ Welcome! This repository ships the runnable material that goes hand in hand with
 
 1. **Crypto Foundations** &mdash; hashing, symmetric crypto, MACs, key generation, probability intuition.
 2. **Bitcoin Foundations** &mdash; UTXOs, scripts, mempools, mining, wallet drills.
-3. **Cryptomarkets & Systems** &mdash; market plumbing, execution metrics, DeFi tooling.
+3. **Cryptomarkets and Systems** &mdash; market plumbing, execution metrics, DeFi tooling.
 4. **Crypto Engineering** &mdash; reviews, monitoring, incidents, governance, production runbooks.
 
 Each directory mirrors the structure of the books so you can jump from a chapter to the corresponding notebook or script without hunting for files.
@@ -79,7 +79,7 @@ print("Repo ready at", target)
 Once cloned:
 
 - Open any notebook under `/content/tce/notebooks/...`.
-- To run a script, use `!python /content/tce/code/entropy/combined_entropy_bits.py`.
+- To run a script, use `!cd /content/tce && python -m code.entropy.combined_entropy_bits`.
 - Modify notebooks directly in Colab and download/save copies to keep a personal record of experiments.
 
 ### Recommended Colab Settings
