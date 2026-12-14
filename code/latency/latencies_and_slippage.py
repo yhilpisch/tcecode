@@ -33,16 +33,27 @@ def order_latencies(events: pd.DataFrame) -> pd.DataFrame:
 
 
 def join_with_tob(latencies: pd.DataFrame, tob: pd.DataFrame) -> pd.DataFrame:
-    l = latencies.copy()
-    l = l.set_index("ts_sent").join(tob[["mid"]], how="left").rename(
-        columns={"mid": "mid_at_send"}
+    # Quote updates rarely share exact timestamps with order events, so
+    # exact-timestamp joins leave almost every row empty. merge_asof instead
+    # attaches the most recent quote at or before each send and ack time.
+    quotes = tob.sort_values("ts")
+    l = latencies.sort_values("ts_sent")
+    l = pd.merge_asof(
+        l,
+        quotes[["ts", "mid"]].rename(columns={"mid": "mid_at_send"}),
+        left_on="ts_sent",
+        right_on="ts",
     )
-    l = l.reset_index().rename(columns={"index": "ts_sent"})
-    quotes = tob[["best_bid", "best_ask"]]
-    l = l.set_index("ts_ack").join(quotes, how="left").rename(
-        columns={"best_bid": "best_bid_ack", "best_ask": "best_ask_ack"}
+    l = l.drop(columns="ts").sort_values("ts_ack")
+    l = pd.merge_asof(
+        l,
+        quotes[["ts", "best_bid", "best_ask"]].rename(
+            columns={"best_bid": "best_bid_ack", "best_ask": "best_ask_ack"}
+        ),
+        left_on="ts_ack",
+        right_on="ts",
     )
-    return l.reset_index().rename(columns={"index": "ts_ack"})
+    return l.drop(columns="ts")
 
 
 def estimate_slippage(lat_tob: pd.DataFrame, side: str) -> pd.Series:
