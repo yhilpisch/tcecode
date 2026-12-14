@@ -8,6 +8,7 @@ PBKDF2 helper for password hashing labs.
 The Crypto Engineer | AI-Powered by GPT 5.1.
 """
 
+import hmac
 import os
 from hashlib import pbkdf2_hmac
 from typing import Tuple
@@ -26,7 +27,7 @@ def verify_password(
     password: str, salt: bytes, expected: bytes, iterations: int = 200_000
 ) -> bool:
     _, candidate = derive_password_hash(password, salt, iterations)
-    return candidate == expected
+    return hmac.compare_digest(candidate, expected)
 
 
 def main() -> None:

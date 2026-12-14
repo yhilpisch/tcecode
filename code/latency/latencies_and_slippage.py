@@ -21,9 +21,10 @@ def order_latencies(events: pd.DataFrame) -> pd.DataFrame:
     sent = events[events["event"] == "sent"].set_index("order_id")
     ack = events[events["event"] == "ack"].set_index("order_id")
     joined = sent[["venue_id", "ts"]].join(
-        ack[["ts"]].rename(columns={"ts": "ts_ack"}),
+        ack[["ts"]],
         how="inner",
         lsuffix="_sent",
+        rsuffix="_ack",
     )
     joined["latency_ms"] = (
         joined["ts_ack"] - joined["ts_sent"]
@@ -33,11 +34,12 @@ def order_latencies(events: pd.DataFrame) -> pd.DataFrame:
 
 def join_with_tob(latencies: pd.DataFrame, tob: pd.DataFrame) -> pd.DataFrame:
     l = latencies.copy()
-    l = l.set_index("ts_sent").join(tob, how="left").rename(
+    l = l.set_index("ts_sent").join(tob[["mid"]], how="left").rename(
         columns={"mid": "mid_at_send"}
     )
     l = l.reset_index().rename(columns={"index": "ts_sent"})
-    l = l.set_index("ts_ack").join(tob, how="left").rename(
+    quotes = tob[["best_bid", "best_ask"]]
+    l = l.set_index("ts_ack").join(quotes, how="left").rename(
         columns={"best_bid": "best_bid_ack", "best_ask": "best_ask_ack"}
     )
     return l.reset_index().rename(columns={"index": "ts_ack"})

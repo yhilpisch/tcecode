@@ -14,7 +14,10 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM  # type: ignore
 
 
 def derive_nonce(stream_id: bytes, index: int) -> bytes:
-    return (stream_id + index.to_bytes(4, "big"))[:12]
+    # Truncating a longer prefix would drop the counter and repeat nonces.
+    if len(stream_id) != 8:
+        raise ValueError("stream_id must be exactly 8 bytes")
+    return stream_id + index.to_bytes(4, "big")
 
 
 def encrypt_chunks(
