@@ -5,7 +5,8 @@ Crypto Engineering Notes – Latency
 Loading orderbook_ticks.csv and deriving best bid/ask and mid time series.
 
 © Dr. Yves J. Hilpisch | The Python Quants GmbH
-The Crypto Engineer | AI-Powered by GPT 5.1.
+Research, structuring, drafting, and visualizations were assisted by different
+LLMs as co-writing tools under human direction.
 """
 
 from typing import Optional

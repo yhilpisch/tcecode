@@ -5,7 +5,8 @@ Crypto Engineering Notes – Failures
 Minimal MAC test harness for truncation length and canonical JSON equivalence.
 
 © Dr. Yves J. Hilpisch | The Python Quants GmbH
-The Crypto Engineer | AI-Powered by GPT 5.1.
+Research, structuring, drafting, and visualizations were assisted by different
+LLMs as co-writing tools under human direction.
 """
 
 from code.failures.mac_helpers import (

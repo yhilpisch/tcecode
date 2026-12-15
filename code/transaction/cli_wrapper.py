@@ -5,7 +5,8 @@ Crypto Engineering Notes – Transaction
 Thin wrapper around bitcoin-cli for regtest experiments.
 
 © Dr. Yves J. Hilpisch | The Python Quants GmbH
-The Crypto Engineer | AI-Powered by GPT 5.1.
+Research, structuring, drafting, and visualizations were assisted by different
+LLMs as co-writing tools under human direction.
 """
 
 import json

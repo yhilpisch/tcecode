@@ -5,7 +5,8 @@ Crypto Engineering Notes – Wallet
 Checking restored addresses against the lab wallet metadata file.
 
 © Dr. Yves J. Hilpisch | The Python Quants GmbH
-The Crypto Engineer | AI-Powered by GPT 5.1.
+Research, structuring, drafting, and visualizations were assisted by different
+LLMs as co-writing tools under human direction.
 """
 
 import json

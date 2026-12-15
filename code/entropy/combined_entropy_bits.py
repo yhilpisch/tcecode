@@ -5,7 +5,8 @@ Crypto Engineering Notes – Entropy
 Combining dice-roll and hardware entropy estimates for a seed.
 
 © Dr. Yves J. Hilpisch | The Python Quants GmbH
-The Crypto Engineer | AI-Powered by GPT 5.1.
+Research, structuring, drafting, and visualizations were assisted by different
+LLMs as co-writing tools under human direction.
 """
 
 from code.entropy.log2_choice_count import bits_for_choices
