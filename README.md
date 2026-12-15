@@ -31,7 +31,7 @@ notebooks/
 tools/
   validate_*.py, README_quality.md    # Validation helpers and usage notes
 governance/, runbooks/                # Sample change memos, risk templates, incident records
-*_sample.csv, toy_*.json              # Example datasets and snapshots used by the labs
+*_sample.csv, toy_*.json             # Example datasets and snapshots used by the labs
 binder.csv                            # Evidence-binder seed (control IDs mapped to evidence files)
 README.md                            # Learner-facing overview (this document)
 ```
