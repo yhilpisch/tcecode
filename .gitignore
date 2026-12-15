@@ -64,3 +64,6 @@ runbooks/incidents.json
 governance/pending_change.json
 governance/risk_template.json
 governance/memos/*.md
+
+# Executed notebook copies (regenerate with tools/validate_notebooks.py --execute)
+tools/_executed/
