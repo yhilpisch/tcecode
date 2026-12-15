@@ -2,7 +2,7 @@
 """
 Crypto Engineering Notes – AEAD
 
-Signing a protocol message with HMAC over header and body fields.
+Authenticating a protocol message with HMAC over header and body fields.
 
 © Dr. Yves J. Hilpisch | The Python Quants GmbH
 The Crypto Engineer | AI-Powered by GPT 5.1.
@@ -12,7 +12,7 @@ import hmac
 from hashlib import sha256
 
 
-def sign_message(key: bytes, header: bytes, body: bytes) -> bytes:
+def mac_message(key: bytes, header: bytes, body: bytes) -> bytes:
     """Compute an HMAC tag over header and body."""
     mac = hmac.new(key, digestmod=sha256)
     mac.update(header)
@@ -21,7 +21,7 @@ def sign_message(key: bytes, header: bytes, body: bytes) -> bytes:
 
 
 def main() -> None:
-    tag = sign_message(b"lab-key", b"hdr", b"body")
+    tag = mac_message(b"lab-key", b"hdr", b"body")
     print("tag:", tag.hex())
 
 
