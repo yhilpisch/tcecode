@@ -2,8 +2,9 @@
 
 # The Crypto Engineer &mdash; Companion Code Base
 
-Welcome! This repository ships the runnable material that goes hand in hand with the four volumes of **The Crypto Engineer (TCE)**:
+Welcome! This repository ships the runnable material that goes hand in hand with the volumes of **The Crypto Engineer (TCE)**:
 
+0. **Python Primer for Data Science and Crypto Engineering** &mdash; a hands-on Python warm-up: environment, idioms, NumPy, pandas, visualization, and craftsmanship drills (`primer/`).
 1. **Crypto Foundations** &mdash; hashing, symmetric crypto, MACs, key generation, probability intuition.
 2. **Bitcoin Foundations** &mdash; UTXOs, scripts, mempools, mining, wallet drills.
 3. **Cryptomarkets and Systems** &mdash; market plumbing, execution metrics, DeFi tooling.
@@ -24,6 +25,10 @@ Python helpers use the standard library and OpenSSL, tested with Python 3.12.12 
 The folder structure mirrors the narrative arc of the books. Use it as your map: when a chapter references a notebook or script, you can find it instantly here.
 
 ```
+primer/
+  notebooks/                         # 13 warm-up notebooks (open in Colab via primer/notebooks/INDEX.md)
+  code/                              # Chapter scripts mirroring the notebooks, plus run_all.py
+  requirements.txt                   # Runtime dependencies for the primer materials
 code/
   hashing/, aead/, entropy/, ...     # Python scripts for the labs and drills
 notebooks/
@@ -52,6 +57,14 @@ Short, composable helpers live here. They back the lab notes and let you rehears
 
 - Small, focused utilities used in the lab notes (hash diagnostics, fee policy helpers, wallet drills, etc.).
 - Each subdirectory corresponds to a lab cluster, making it easy to locate the exact script referenced in a book margin or lab checklist.
+
+### Python Primer (`primer/`)
+
+The standalone warm-up book lives in its own subtree so it stays self-contained.
+
+- `primer/notebooks/` — 13 chapter notebooks, from the Python environment and idioms through NumPy, pandas, visualization, and software craftsmanship. `primer/notebooks/INDEX.md` lists direct Colab links.
+- `primer/code/` — the matching chapter scripts plus `run_all.py` to execute the whole set in order.
+- `primer/requirements.txt` — the scientific stack the primer assumes (`pip install -r primer/requirements.txt`).
 
 ---
 
@@ -106,6 +119,7 @@ cd tcecode
 python -m venv .venv
 source .venv/bin/activate
 pip install jupyterlab pandas requests cryptography
+# primer materials additionally need the stacks in primer/requirements.txt
 # optional: required only for notebook execution validation tooling
 pip install nbformat nbclient
 jupyter lab
@@ -117,8 +131,8 @@ Launch the matching notebook, follow the chapter instructions, and drop into the
 
 ## Validation Tools
 
-- `tools/validate_code.py` validates scripts under `code/` (compile-safe default, optional execution mode).
-- `tools/validate_notebooks.py` validates notebooks under `notebooks/` (lint-safe default, optional execution mode).
+- `tools/validate_code.py` validates scripts under `code/` and `primer/code/` (compile-safe default, optional execution mode).
+- `tools/validate_notebooks.py` validates notebooks under `notebooks/` and `primer/notebooks/` (lint-safe default, optional execution mode).
 - `tools/README_quality.md` provides usage examples and report commands.
 
 ---

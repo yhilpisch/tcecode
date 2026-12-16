@@ -67,3 +67,8 @@ governance/memos/*.md
 
 # Executed notebook copies (regenerate with tools/validate_notebooks.py --execute)
 tools/_executed/
+
+# Runtime artefacts written by primer code execution
+arith.py
+demo.txt
+figures/

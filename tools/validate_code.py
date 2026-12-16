@@ -218,7 +218,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--include", action="append",
-        help="glob(s) to include (default: code/**/*.py)",
+        help="glob(s) to include (default: code and primer scripts)",
     )
     p.add_argument(
         "--exclude", action="append", default=[],
@@ -251,7 +251,12 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     p.add_argument("--report-md", type=Path)
     args = p.parse_args(list(argv) if argv is not None else None)
 
-    includes = args.include or ["code/**/*.py"]
+    # Primer scripts: `0_primer/code/` in this repo, `primer/code/` in the mirror.
+    includes = args.include or [
+        "code/**/*.py",
+        "0_primer/code/*.py",
+        "primer/code/*.py",
+    ]
     files = discover(includes)
     excluded = {p.resolve() for pat in args.exclude for p in Path().glob(pat)}
     files = [f for f in files if f.resolve() not in excluded]

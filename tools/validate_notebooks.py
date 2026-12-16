@@ -158,7 +158,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         "--include",
         action="append",
         default=None,
-        help="glob(s) to include (default: book and transition notebooks)",
+        help="glob(s) to include (default: book, transition, and primer notebooks)",
     )
     p.add_argument(
         "--exclude", action="append", default=[],
@@ -187,7 +187,13 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         )
         return 1
 
-    includes = args.include or ["notebooks/*_book/*.ipynb", "notebooks/transition/*.ipynb"]
+    includes = args.include or [
+        "notebooks/*_book/*.ipynb",
+        "notebooks/transition/*.ipynb",
+        # Primer notebooks: `0_primer/` in this repo, `primer/` in the mirror.
+        "0_primer/notebooks/*.ipynb",
+        "primer/notebooks/*.ipynb",
+    ]
     notebooks = discover(includes)
     excluded = {p.resolve() for pat in args.exclude for p in Path().glob(pat)}
     notebooks = [n for n in notebooks if n.resolve() not in excluded]
